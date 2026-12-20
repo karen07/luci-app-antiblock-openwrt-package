@@ -36,7 +36,7 @@ return view.extend({
             _('Additional IPv4 CIDR networks to exclude from routing (up to 110 entries).'),
         );
         o.depends('enabled', '1');
-        o.retain = true; // Disabling the daemon must not erase its settings.
+        o.retain = true;
         o.validate = function (section_id, value) {
             const entries =
                 typeof this.formvalue === 'function' ? this.formvalue(section_id) : value;
@@ -55,7 +55,7 @@ return view.extend({
         );
         o.default = '0';
         o.depends('enabled', '1');
-        o.retain = true; // Disabling the daemon must not erase its settings.
+        o.retain = true;
 
         o = s.option(
             form.Flag,
@@ -65,7 +65,7 @@ return view.extend({
         );
         o.default = '0';
         o.depends('enabled', '1');
-        o.retain = true; // Disabling the daemon must not erase its settings.
+        o.retain = true;
 
         o = s.option(
             form.Flag,
@@ -75,7 +75,7 @@ return view.extend({
         );
         o.default = '0';
         o.depends('enabled', '1');
-        o.retain = true; // Disabling the daemon must not erase its settings.
+        o.retain = true;
 
         return m.render();
     },
